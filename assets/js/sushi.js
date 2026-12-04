@@ -6,7 +6,7 @@
 	const scene = document.querySelector('.peak-hero__scene');
 	const rider = scene && scene.querySelector('.peak-rider');
 	if (!rider || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-	const ridge = scene.querySelectorAll('.peak-hero__layer--near path')[1];
+	const ridge = scene.querySelector('.peak-hero__ridge');
 	const total = ridge.getTotalLength();
 
 	// Ridge point (scene coordinates) at a given screen x.
