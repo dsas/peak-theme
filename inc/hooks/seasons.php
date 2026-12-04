@@ -2,7 +2,7 @@
 /**
  * Puts today's season on every page: data attributes on <html>, the sun's height,
  * and the season's colours for each colourway. Anyone can preview any date with
- * ?peak_date=YYYY-MM-DD; those pages are cached only briefly and aren't indexed.
+ * ?peak_date=YYYY-MM-DD; those pages aren't indexed.
  *
  * @package Peak
  */
@@ -53,19 +53,6 @@ add_action(
 		);
 	},
 	21
-);
-
-/*
- * A preview always renders the same page for its date, so it's safe to cache. A short cache
- * keeps a shared link from rendering the page afresh on every request.
- */
-add_action(
-	'send_headers',
-	function () {
-		if ( today()['previewing'] ) {
-			header( 'Cache-Control: public, max-age=300' );
-		}
-	}
 );
 
 /* Previews are the same pages on other dates: keep them out of search results. */
