@@ -88,6 +88,23 @@ function state( \DateTimeImmutable $date ): array {
 	];
 }
 
+/**
+ * The season state as attributes for <html>. Every attribute has a value: core also prints
+ * language_attributes into the sitemap stylesheets, which are XML.
+ *
+ * @param array{step: string, snow: bool, fog: bool} $state
+ */
+function html_attributes( array $state ): string {
+	$out = ' data-season="' . htmlspecialchars( $state['step'], ENT_QUOTES ) . '"';
+	if ( $state['snow'] ) {
+		$out .= ' data-snow=""';
+	}
+	if ( $state['fog'] ) {
+		$out .= ' data-fog=""';
+	}
+	return $out;
+}
+
 /** A ?peak_date=YYYY-MM-DD preview, honoured only for a real date. */
 function preview_date( mixed $param, \DateTimeImmutable $today ): \DateTimeImmutable {
 	if ( ! is_string( $param ) ) {
@@ -110,14 +127,16 @@ function declarations( array $vars ): string {
 }
 
 /**
- * Seasonal colour overrides for every colourway, mirroring how inc/lib/variations.php applies them:
- * a stored choice sets html[data-style]; with none, the first light colourway applies, or the first
- * dark one when the system prefers dark.
+ * Seasonal colour overrides for one step, for every colourway, mirroring how inc/lib/variations.php
+ * applies them: a stored choice sets html[data-style]; with none, the first light colourway applies,
+ * or the first dark one when the system prefers dark.
  *
  * @param array<string,array{light?:array,dark?:array}> $palettes   inc/seasons.json, keyed by step slug.
  * @param array<int,array{slug:string,scheme:string}>   $variations From Peak\Variations\collect().
+ * @param string                                        $step       The step to emit; the others never match the page.
  */
-function to_css( array $palettes, array $variations ): string {
+function to_css( array $palettes, array $variations, string $step ): string {
+	$palettes  = array_intersect_key( $palettes, [ $step => true ] );
 	$schemes   = array_column( $variations, 'scheme' );
 	$has_light = in_array( 'light', $schemes, true );
 	$has_dark  = in_array( 'dark', $schemes, true );

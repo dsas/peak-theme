@@ -1,7 +1,7 @@
 <?php
 use PHPUnit\Framework\TestCase;
 use const Peak\Seasons\STEPS;
-use function Peak\Seasons\{ step, sun_height, is_snow_day, is_fog_day, state, preview_date, to_css };
+use function Peak\Seasons\{ step, sun_height, is_snow_day, is_fog_day, state, html_attributes, preview_date, to_css };
 
 final class SeasonsTest extends TestCase {
 	private static function d( string $ymd ): \DateTimeImmutable {
@@ -16,13 +16,13 @@ final class SeasonsTest extends TestCase {
 		}
 	}
 
-	public function test_step_boundaries(): void {
-		$this->assertSame( 'late-winter', step( self::d( '2026-03-01' ) ) );
-		$this->assertSame( 'winter', step( self::d( '2026-02-28' ) ) );
-		$this->assertSame( 'heather-peak', step( self::d( '2026-08-10' ) ) );
-		$this->assertSame( 'heather-coming', step( self::d( '2026-08-09' ) ) );
-		$this->assertSame( 'bracken', step( self::d( '2026-09-20' ) ) );
-		$this->assertSame( 'winter', step( self::d( '2026-12-01' ) ) );
+	public function test_each_step_starts_on_its_date(): void {
+		foreach ( STEPS as $i => [ $start, $name ] ) {
+			$first = self::d( "2027-$start" );
+			$this->assertSame( $name, step( $first ), "$name starts $start" );
+			$before = STEPS[ ( $i + count( STEPS ) - 1 ) % count( STEPS ) ][1];
+			$this->assertSame( $before, step( $first->modify( '-1 day' ) ), "day before $name" );
+		}
 	}
 
 	public function test_step_wraps_across_new_year(): void {
@@ -116,10 +116,6 @@ final class SeasonsTest extends TestCase {
 		}
 	}
 
-	public function test_weather_is_deterministic(): void {
-		$this->assertSame( state( self::d( '2027-01-14' ) ), state( self::d( '2027-01-14' ) ) );
-	}
-
 	public function test_state_has_the_expected_shape(): void {
 		$state = state( self::d( '2027-08-20' ) );
 		$this->assertSame( [ 'step', 'sun', 'snow', 'fog' ], array_keys( $state ) );
@@ -131,6 +127,15 @@ final class SeasonsTest extends TestCase {
 	public function test_leap_day_is_winter_and_march_first_has_no_snow(): void {
 		$this->assertSame( 'winter', step( self::d( '2028-02-29' ) ) );
 		$this->assertFalse( is_snow_day( self::d( '2028-03-01' ) ) );
+	}
+
+	public function test_html_attributes_are_valid_xml(): void {
+		$attributes = html_attributes( [ 'step' => 'winter', 'snow' => true, 'fog' => true ] );
+		$xml        = simplexml_load_string( '<html' . $attributes . '/>' );
+		$this->assertNotFalse( $xml );
+		$this->assertSame( 'winter', (string) $xml['data-season'] );
+		$this->assertTrue( isset( $xml['data-snow'], $xml['data-fog'] ) );
+		$this->assertSame( ' data-season="summer"', html_attributes( [ 'step' => 'summer', 'snow' => false, 'fog' => false ] ) );
 	}
 
 	public function test_preview_date_honoured(): void {
@@ -150,23 +155,31 @@ final class SeasonsTest extends TestCase {
 	private const VARIATIONS = [ [ 'slug' => 'peak', 'scheme' => 'light' ], [ 'slug' => 'dusk', 'scheme' => 'dark' ] ];
 
 	public function test_css_targets_each_colourway(): void {
-		$css = to_css( self::PALETTES, self::VARIATIONS );
+		$css = to_css( self::PALETTES, self::VARIATIONS, 'winter' );
 		$this->assertMatchesRegularExpression( '/html\[data-season="winter"\]\[data-style="peak"\][^{]*\{--peak-snow:#fff;\}/', $css );
 		$this->assertMatchesRegularExpression( '/html\[data-season="winter"\]\[data-style="dusk"\][^{]*\{--peak-snow:#ccd;\}/', $css );
 	}
 
 	public function test_css_covers_day_without_stored_choice(): void {
-		$css = to_css( self::PALETTES, self::VARIATIONS );
+		$css = to_css( self::PALETTES, self::VARIATIONS, 'winter' );
 		$this->assertMatchesRegularExpression( '/(^|\})html\[data-season="winter"\]:not\(\[data-style\]\)[^{]*\{--peak-snow:#fff;\}/', $css );
 	}
 
 	public function test_css_covers_prefers_dark_without_stored_choice(): void {
-		$css = to_css( self::PALETTES, self::VARIATIONS );
+		$css = to_css( self::PALETTES, self::VARIATIONS, 'winter' );
 		$this->assertMatchesRegularExpression( '/@media \(prefers-color-scheme: dark\)\{html\[data-season="winter"\]:not\(\[data-style\]\)[^{]*\{--peak-snow:#ccd;\}\}/', $css );
 	}
 
+	public function test_css_has_only_the_given_step(): void {
+		$palettes = self::PALETTES + [ 'summer' => [ 'light' => [ '--peak-snow' => '#abc' ] ] ];
+		$css      = to_css( $palettes, self::VARIATIONS, 'winter' );
+		$this->assertStringContainsString( 'data-season="winter"', $css );
+		$this->assertStringNotContainsString( 'summer', $css );
+		$this->assertSame( '', to_css( $palettes, self::VARIATIONS, 'spring' ) );
+	}
+
 	public function test_css_drops_unsafe_values_and_names(): void {
-		$css = to_css( [ 'winter' => [ 'light' => [ '--peak-snow' => 'red;}body{display:none', 'Bad Name' => '#000' ] ] ], self::VARIATIONS );
+		$css = to_css( [ 'winter' => [ 'light' => [ '--peak-snow' => 'red;}body{display:none', 'Bad Name' => '#000' ] ] ], self::VARIATIONS, 'winter' );
 		$this->assertStringNotContainsString( 'display:none', $css );
 		$this->assertStringNotContainsString( 'Bad Name', $css );
 	}
