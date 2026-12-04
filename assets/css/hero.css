@@ -35,7 +35,12 @@
 .peak-hero__sun {
 	position: absolute;
 	left: 66%;
-	top: 22%;
+	/*
+	 * Highest at midsummer, lower towards midwinter (--peak-sun: 1 → 0, set by inc/hooks/seasons.php).
+	 * The drop is at most 6%, and never more than the room between the midsummer sun and the far
+	 * ridge (about 25% of the hero, less the sun's size), so it stays above the hill in short windows.
+	 */
+	top: calc(22% + (1 - var(--peak-sun, 1)) * clamp(0px, 25% - clamp(56px, 7vw, 110px) - 4px, 6%));
 	width: clamp(56px, 7vw, 110px);
 	aspect-ratio: 1;
 	border-radius: 50%;
@@ -47,7 +52,7 @@
 @media (max-width: 600px) {
 	.peak-hero__sun {
 		top: auto;
-		bottom: 58%;
+		bottom: calc(58% - (1 - var(--peak-sun, 1)) * 5%);
 		left: 74%;
 		width: 44px;
 	}
@@ -61,9 +66,9 @@ svg.peak-hero__layer {
 	height: 70%;
 }
 
-.peak-hero__layer--far path { fill: var(--wp--custom--hill--1); }
-.peak-hero__layer--mid path { fill: var(--wp--custom--hill--2); }
-.peak-hero__layer--near path { fill: var(--wp--custom--hill--3); }
+.peak-hero__layer--far > path { fill: var(--wp--custom--hill--1); }
+.peak-hero__layer--mid > path { fill: var(--wp--custom--hill--2); }
+.peak-hero__layer--near > path { fill: var(--wp--custom--hill--3); }
 
 /* Parallax: far layers drift down as the page scrolls. No JS. */
 @supports (animation-timeline: scroll()) {

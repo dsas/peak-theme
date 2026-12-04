@@ -13,6 +13,7 @@
 	// The ridge: the near hill's outline without its closing edges.
 	const ridge = document.createElementNS(NS, 'path');
 	ridge.setAttribute('d', near.querySelector('path').getAttribute('d').split(' V')[0]);
+	ridge.setAttribute('class', 'peak-hero__ridge');
 	ridge.setAttribute('fill', 'none');
 	ridge.style.visibility = 'hidden';
 	near.appendChild(ridge);
