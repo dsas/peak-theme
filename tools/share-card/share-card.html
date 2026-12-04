@@ -3,22 +3,25 @@
 	Homepage share card for deansas.org
 
 	What it is
-	  The 1200×630 image that sites like Bluesky, Facebook, Slack and iMessage
-	  show when someone shares https://deansas.org/. It's the featured image of
-	  the "Home" page (page 1338). Peak's front-page template doesn't display a
-	  featured image, so this only affects share previews, through Jetpack's
-	  og:image tag.
+	  The 1200×630 image that sites like Bluesky, Facebook, Slack, WhatsApp and
+	  iMessage show when someone shares https://deansas.org/. It's the featured
+	  image of the "Home" page (page 1338). Peak's front-page template doesn't
+	  display a featured image, so this only affects share previews, through
+	  Jetpack's og:image tag.
 
 	  Jetpack's Social Image Generator can't make this card for the homepage,
 	  because it only works for post types that support Jetpack Social, and
 	  pages don't. This file is the hand-made replacement.
 
-	What's in it
-	  The black-and-white portrait on the left. Your name and the site tagline
-	  on the right, in Peak's fonts (Young Serif and Newsreader italic) and
-	  default colours (base, primary, accent and contrast in theme.json). The
-	  tagline is baked into the image, so if you change the tagline under
-	  Settings → General, update it below and re-render.
+	Why it's laid out like this
+	  Slack and WhatsApp often show the image as a small square cropped from
+	  the centre (x 285–915). The portrait and name sit inside that square, so
+	  the crop shows both. The sky, sun and hills (Peak's light colourway) only
+	  fill the wide view used by X, Bluesky, Facebook and iMessage.
+
+	  The tagline is left off on purpose. Most apps print the site title and
+	  tagline as text under the image, so the card doesn't need to repeat them,
+	  and changing the tagline doesn't mean re-rendering the card.
 
 	How to render it
 	  From the repository root:
@@ -34,16 +37,16 @@
 	  so you need a network connection. You can also open the file in a
 	  browser to preview it. It's laid out at exactly 1200×630.
 
+	  To check the square crop:
+	    sips -c 630 630 share-card.png --out share-card-square.png
+
 	How to use it
 	  1. Upload the JPEG to the deansas.org media library. Give it alt text
-	     such as "Black-and-white photo of Dean Sas, smiling, beside the name
-	     Dean Sas".
+	     such as "Black-and-white photo of Dean Sas, smiling, above the name
+	     Dean Sas, with green hills below".
 	  2. Set it as the featured image of the Home page.
 	  3. Check the homepage's og:image tag, or run the URL through Facebook's
 	     Sharing Debugger to refresh cached previews.
-
-	  The same layout would work for photos.deansas.org: change the tagline
-	  and swap in a photo.
 -->
 <html lang="en">
 <head>
@@ -51,31 +54,40 @@
 <title>deansas.org share card</title>
 <style>
 	@font-face { font-family: "Young Serif"; src: url(../../assets/fonts/young-serif-latin-400-normal.woff2); }
-	@font-face { font-family: Newsreader; font-style: italic; font-weight: 200 800; src: url(../../assets/fonts/newsreader-latin-wght-italic.woff2); }
 
 	:root {
-		--base: #f4efe4;     /* theme.json: base */
-		--primary: #3d5a3a;  /* theme.json: primary */
-		--accent: #7a4a6e;   /* theme.json: accent */
-		--contrast: #2b2a26; /* theme.json: contrast */
+		--base: #f4efe4;      /* theme.json: base */
+		--primary: #3d5a3a;   /* theme.json: primary */
+		--accent: #7a4a6e;    /* theme.json: accent */
+		--sky-top: #e9e4ea;   /* theme.json: custom.sky.top */
+		--sky-bottom: #f4efe4;/* theme.json: custom.sky.bottom */
+		--sun: #f2c98a;       /* theme.json: custom.sky.sun */
+		--hill-1: #b8c7a4;    /* theme.json: custom.hill.1 */
+		--hill-2: #7f9a6c;    /* theme.json: custom.hill.2 */
+		--hill-3: #3d5a3a;    /* theme.json: custom.hill.3 */
 	}
 	html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-	.card { display: flex; width: 1200px; height: 630px; background: var(--base); }
-	.card img { flex: none; width: 450px; height: 630px; object-fit: cover; object-position: 50% 30%; }
-	.text { align-self: center; margin: 0 60px 0 70px; }
-	h1 { margin: 0; font: 400 76px/1.1 "Young Serif", Georgia, serif; color: var(--primary); }
-	.rule { width: 72px; height: 6px; margin: 30px 0 26px; background: var(--accent); }
-	.tagline { font: italic 400 38px/1.3 Newsreader, Georgia, serif; color: var(--contrast); }
+	.card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-bottom) 70%); }
+	.sun { position: absolute; left: 930px; top: 120px; width: 90px; height: 90px; border-radius: 50%; background: var(--sun); }
+	.hills { position: absolute; left: 0; bottom: 0; width: 1200px; height: 150px; }
+	.hills .h1 { fill: var(--hill-1); }
+	.hills .h2 { fill: var(--hill-2); }
+	.hills .h3 { fill: var(--hill-3); }
+	.portrait { position: absolute; left: 450px; top: 40px; width: 300px; height: 300px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 6px solid var(--base); box-shadow: 0 0 0 2px var(--accent); }
+	h1 { position: absolute; top: 362px; left: 0; right: 0; margin: 0; text-align: center; font: 400 92px/1.1 "Young Serif", Georgia, serif; color: var(--primary); }
 </style>
 </head>
 <body>
 <div class="card">
-	<img src="https://deansas.org/wp-content/uploads/2024/03/me-bw-1.jpeg" alt="">
-	<div class="text">
-		<h1>Dean Sas</h1>
-		<div class="rule"></div>
-		<div class="tagline">Things I wanted to write down.<br>Irregularly updated since 2004.</div>
-	</div>
+	<div class="sun"></div>
+	<!-- The same hill shapes as Peak's footer (patterns/hills.php). -->
+	<svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+		<path class="h1" d="M0 110 C220 50 400 95 580 65 S940 15 1160 75 S1370 95 1440 70 V200 H0Z"/>
+		<path class="h2" d="M0 150 C250 115 430 165 680 130 S1080 95 1440 140 V200 H0Z"/>
+		<path class="h3" d="M0 182 C320 160 610 190 900 172 S1260 165 1440 176 V200 H0Z"/>
+	</svg>
+	<img class="portrait" src="https://deansas.org/wp-content/uploads/2024/03/me-bw-1.jpeg" alt="">
+	<h1>Dean Sas</h1>
 </div>
 </body>
 </html>
