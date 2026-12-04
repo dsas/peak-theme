@@ -13,9 +13,12 @@ html[data-snow] .peak-season--snow {
 	display: inline;
 }
 
-/* The heather is a soft-edged band along each ridge (blurred downhill in the SVG). */
-.peak-season--heather { fill: var(--peak-heather); }
-.peak-season--snow { fill: var(--peak-snow); }
+/*
+ * The heather is a soft-edged band along each ridge (blurred downhill in the SVG). The fallbacks
+ * cover a missing season colour, which would otherwise turn the shape black.
+ */
+.peak-season--heather { fill: var(--peak-heather, #94609a); }
+.peak-season--snow { fill: var(--peak-snow, #fbfaf6); }
 
 /* Heather comes in, peaks in mid to late August, then fades. */
 html[data-season="heather-coming"] .peak-season--heather { opacity: 0.5; }
@@ -24,30 +27,33 @@ html[data-season="heather-fading"] .peak-season--heather { opacity: 0.6; }
 
 /*
  * Fog: the sky, the sun and the far and middle hills fade into --peak-fog, the far hill most.
- * The near hill stays as it is, because it runs on into the valley below.
+ * The near hill stays as it is, because it runs on into the valley below. Browsers without
+ * color-mix() just don't show fog.
  */
-/* On body, where the colourways set the sky colours too. */
-html[data-fog] body {
-	--peak-fog-sky: color-mix(in srgb, var(--wp--custom--sky--top), var(--peak-fog) 65%);
-}
+@supports (color: color-mix(in srgb, red, blue)) {
+	/* On body, where the colourways set the sky colours too. */
+	html[data-fog] body {
+		--peak-fog-sky: color-mix(in srgb, var(--wp--custom--sky--top), var(--peak-fog, #f6f3ee) 65%);
+	}
 
-html[data-fog] .peak-hero {
-	background: linear-gradient(var(--peak-fog-sky), var(--peak-fog));
-}
+	html[data-fog] .peak-hero {
+		background: linear-gradient(var(--peak-fog-sky), var(--peak-fog, #f6f3ee));
+	}
 
-/* The homepage header carries the top of the sky (assets/css/hero.css). */
-html[data-fog] body:has(.peak-home) .peak-header {
-	background: var(--peak-fog-sky);
-}
+	/* The homepage header carries the top of the sky (assets/css/hero.css). */
+	html[data-fog] body:has(.peak-home) .peak-header {
+		background: var(--peak-fog-sky);
+	}
 
-html[data-fog] .peak-hero__sun { opacity: 0.35; }
+	html[data-fog] .peak-hero__sun { opacity: 0.35; }
 
-html[data-fog] .peak-hero__layer--far > path,
-html[data-fog] .peak-hills__1 {
-	fill: color-mix(in srgb, var(--wp--custom--hill--1), var(--peak-fog) 70%);
-}
+	html[data-fog] .peak-hero__layer--far > path,
+	html[data-fog] .peak-hills__1 {
+		fill: color-mix(in srgb, var(--wp--custom--hill--1), var(--peak-fog, #f6f3ee) 70%);
+	}
 
-html[data-fog] .peak-hero__layer--mid > path,
-html[data-fog] .peak-hills__2 {
-	fill: color-mix(in srgb, var(--wp--custom--hill--2), var(--peak-fog) 50%);
+	html[data-fog] .peak-hero__layer--mid > path,
+	html[data-fog] .peak-hills__2 {
+		fill: color-mix(in srgb, var(--wp--custom--hill--2), var(--peak-fog, #f6f3ee) 50%);
+	}
 }
