@@ -15,13 +15,14 @@
 
 	Why it's laid out like this
 	  Slack and WhatsApp often show the image as a small square cropped from
-	  the centre (x 285–915). The portrait and name sit inside that square, so
-	  the crop shows both. The sky, sun and hills (Peak's light colourway) only
+	  the centre (x 285–915). The portrait sits inside that square, so the crop
+	  is nearly all face. The sky, sun and hills (Peak's light colourway) only
 	  fill the wide view used by X, Bluesky, Facebook and iMessage.
 
-	  The tagline is left off on purpose. Most apps print the site title and
-	  tagline as text under the image, so the card doesn't need to repeat them,
-	  and changing the tagline doesn't mean re-rendering the card.
+	  There's no text on purpose. Link previews print the site title ("Dean
+	  Sas") and tagline next to or under the image, so putting them on the card
+	  only repeats them. It also means changing the title or tagline doesn't
+	  need a re-render.
 
 	How to render it
 	  From the repository root:
@@ -33,17 +34,17 @@
 	      "file://$PWD/tools/share-card/share-card.html"
 	    sips -s format jpeg -s formatOptions 90 share-card.png --out dean-sas-share-card.jpg
 
-	  The fonts load from assets/fonts. The portrait loads from the live site,
-	  so you need a network connection. You can also open the file in a
-	  browser to preview it. It's laid out at exactly 1200×630.
+	  The portrait loads from the live site, so you need a network
+	  connection. You can also open the file in a browser to preview it.
+	  It's laid out at exactly 1200×630.
 
 	  To check the square crop:
 	    sips -c 630 630 share-card.png --out share-card-square.png
 
 	How to use it
 	  1. Upload the JPEG to the deansas.org media library. Give it alt text
-	     such as "Black-and-white photo of Dean Sas, smiling, above the name
-	     Dean Sas, with green hills below".
+	     such as "Black-and-white photo of Dean Sas, smiling, with green
+	     hills below".
 	  2. Set it as the featured image of the Home page.
 	  3. Check the homepage's og:image tag, or run the URL through Facebook's
 	     Sharing Debugger to refresh cached previews.
@@ -53,11 +54,8 @@
 <meta charset="utf-8">
 <title>deansas.org share card</title>
 <style>
-	@font-face { font-family: "Young Serif"; src: url(../../assets/fonts/young-serif-latin-400-normal.woff2); }
-
 	:root {
 		--base: #f4efe4;      /* theme.json: base */
-		--primary: #3d5a3a;   /* theme.json: primary */
 		--accent: #7a4a6e;    /* theme.json: accent */
 		--sky-top: #e9e4ea;   /* theme.json: custom.sky.top */
 		--sky-bottom: #f4efe4;/* theme.json: custom.sky.bottom */
@@ -73,8 +71,7 @@
 	.hills .h1 { fill: var(--hill-1); }
 	.hills .h2 { fill: var(--hill-2); }
 	.hills .h3 { fill: var(--hill-3); }
-	.portrait { position: absolute; left: 450px; top: 40px; width: 300px; height: 300px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 6px solid var(--base); box-shadow: 0 0 0 2px var(--accent); }
-	h1 { position: absolute; top: 362px; left: 0; right: 0; margin: 0; text-align: center; font: 400 92px/1.1 "Young Serif", Georgia, serif; color: var(--primary); }
+	.portrait { position: absolute; left: 400px; top: 50px; width: 400px; height: 400px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 6px solid var(--base); box-shadow: 0 0 0 2px var(--accent); }
 </style>
 </head>
 <body>
@@ -87,7 +84,6 @@
 		<path class="h3" d="M0 182 C320 160 610 190 900 172 S1260 165 1440 176 V200 H0Z"/>
 	</svg>
 	<img class="portrait" src="https://deansas.org/wp-content/uploads/2024/03/me-bw-1.jpeg" alt="">
-	<h1>Dean Sas</h1>
 </div>
 </body>
 </html>
