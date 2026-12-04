@@ -1,0 +1,180 @@
+{
+	"late-winter": {
+		"light": {
+			"--wp--custom--sky--top": "#e6e4e8",
+			"--wp--custom--sky--bottom": "#f3efe6",
+			"--wp--custom--sky--sun": "#f0cd98",
+			"--wp--custom--hill--1": "#b6b99d",
+			"--wp--custom--hill--2": "#808a68",
+			"--peak-fog": "#f6f3ee"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1c2240",
+			"--wp--custom--sky--bottom": "#2e2a3d",
+			"--wp--custom--sky--sun": "#ecb46a",
+			"--wp--custom--hill--1": "#37385a",
+			"--wp--custom--hill--2": "#262843",
+			"--peak-fog": "#6e7290"
+		}
+	},
+	"spring": {
+		"light": {
+			"--wp--custom--sky--top": "#e2e6ee",
+			"--wp--custom--sky--bottom": "#f4efe4",
+			"--wp--custom--sky--sun": "#f2c98a",
+			"--wp--custom--hill--1": "#b5c6a0",
+			"--wp--custom--hill--2": "#7c9a68"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1d2442",
+			"--wp--custom--sky--bottom": "#2f2b3d",
+			"--wp--custom--sky--sun": "#f2b35e",
+			"--wp--custom--hill--1": "#34385b",
+			"--wp--custom--hill--2": "#252a44"
+		}
+	},
+	"late-spring": {
+		"light": {
+			"--wp--custom--sky--top": "#dbe4ef",
+			"--wp--custom--sky--bottom": "#f4efe4",
+			"--wp--custom--sky--sun": "#f4c682",
+			"--wp--custom--hill--1": "#aec79a",
+			"--wp--custom--hill--2": "#769b62"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1c2544",
+			"--wp--custom--sky--bottom": "#2f2b3e",
+			"--wp--custom--sky--sun": "#f3b05a",
+			"--wp--custom--hill--1": "#333a5c",
+			"--wp--custom--hill--2": "#242b45"
+		}
+	},
+	"summer": {
+		"light": {
+			"--wp--custom--sky--top": "#cfe0f0",
+			"--wp--custom--sky--bottom": "#f3efe5",
+			"--wp--custom--sky--sun": "#f7c070",
+			"--wp--custom--hill--1": "#adc596",
+			"--wp--custom--hill--2": "#74975f"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1a2648",
+			"--wp--custom--sky--bottom": "#2e2c40",
+			"--wp--custom--sky--sun": "#f5ae55",
+			"--wp--custom--hill--1": "#333b5d",
+			"--wp--custom--hill--2": "#232c46"
+		}
+	},
+	"heather-coming": {
+		"light": {
+			"--wp--custom--sky--top": "#d2e1ef",
+			"--wp--custom--sky--bottom": "#f3efe5",
+			"--wp--custom--sky--sun": "#f7c274",
+			"--wp--custom--hill--1": "#adc398",
+			"--wp--custom--hill--2": "#76955f",
+			"--peak-heather": "#9c5aa2"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1a2647",
+			"--wp--custom--sky--bottom": "#2e2c40",
+			"--wp--custom--sky--sun": "#f4af57",
+			"--wp--custom--hill--1": "#343a5c",
+			"--wp--custom--hill--2": "#242b45",
+			"--peak-heather": "#6c4a7a"
+		}
+	},
+	"heather-peak": {
+		"light": {
+			"--wp--custom--sky--top": "#d4e1ee",
+			"--wp--custom--sky--bottom": "#f3efe5",
+			"--wp--custom--sky--sun": "#f6c47a",
+			"--wp--custom--hill--1": "#afc199",
+			"--wp--custom--hill--2": "#78935f",
+			"--peak-heather": "#94609a"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1b2546",
+			"--wp--custom--sky--bottom": "#2f2b3f",
+			"--wp--custom--sky--sun": "#f3b05a",
+			"--wp--custom--hill--1": "#353a5b",
+			"--wp--custom--hill--2": "#252a44",
+			"--peak-heather": "#6a4676"
+		}
+	},
+	"heather-fading": {
+		"light": {
+			"--wp--custom--sky--top": "#dce2ea",
+			"--wp--custom--sky--bottom": "#f4efe4",
+			"--wp--custom--sky--sun": "#f4c682",
+			"--wp--custom--hill--1": "#b2c19b",
+			"--wp--custom--hill--2": "#7c9463",
+			"--peak-heather": "#8f6587"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1c2443",
+			"--wp--custom--sky--bottom": "#2f2b3d",
+			"--wp--custom--sky--sun": "#f2b25c",
+			"--wp--custom--hill--1": "#363a5a",
+			"--wp--custom--hill--2": "#262a43",
+			"--peak-heather": "#5e4766"
+		}
+	},
+	"bracken": {
+		"light": {
+			"--wp--custom--sky--top": "#e3e2e8",
+			"--wp--custom--sky--bottom": "#f4efe4",
+			"--wp--custom--sky--sun": "#f1c88f",
+			"--wp--custom--hill--1": "#b7bf98",
+			"--wp--custom--hill--2": "#83915f",
+			"--peak-fog": "#f6f3ee"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1d2340",
+			"--wp--custom--sky--bottom": "#2f2a3c",
+			"--wp--custom--sky--sun": "#efb362",
+			"--wp--custom--hill--1": "#38385a",
+			"--wp--custom--hill--2": "#272842",
+			"--peak-fog": "#6e7290"
+		}
+	},
+	"late-autumn": {
+		"light": {
+			"--wp--custom--sky--top": "#e3e2e6",
+			"--wp--custom--sky--bottom": "#f3efe6",
+			"--wp--custom--sky--sun": "#efcd9c",
+			"--wp--custom--hill--1": "#b6b598",
+			"--wp--custom--hill--2": "#858461",
+			"--peak-snow": "#fbfaf6",
+			"--peak-fog": "#f6f3ee"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1c2240",
+			"--wp--custom--sky--bottom": "#2d2a3c",
+			"--wp--custom--sky--sun": "#eab571",
+			"--wp--custom--hill--1": "#38385a",
+			"--wp--custom--hill--2": "#282842",
+			"--peak-snow": "#c9cde0",
+			"--peak-fog": "#6e7290"
+		}
+	},
+	"winter": {
+		"light": {
+			"--wp--custom--sky--top": "#e3e3e7",
+			"--wp--custom--sky--bottom": "#f1eee8",
+			"--wp--custom--sky--sun": "#efd3a6",
+			"--wp--custom--hill--1": "#b9b59c",
+			"--wp--custom--hill--2": "#84866a",
+			"--peak-snow": "#fbfaf6",
+			"--peak-fog": "#f6f3ee"
+		},
+		"dark": {
+			"--wp--custom--sky--top": "#1b2140",
+			"--wp--custom--sky--bottom": "#2c2a3e",
+			"--wp--custom--sky--sun": "#e8b878",
+			"--wp--custom--hill--1": "#3a3a56",
+			"--wp--custom--hill--2": "#282840",
+			"--peak-snow": "#c9cde0",
+			"--peak-fog": "#6e7290"
+		}
+	}
+}
