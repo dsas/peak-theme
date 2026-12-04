@@ -36,6 +36,7 @@ Edit colourways in `theme.json` and `styles/*.json`, not in Site Editor → Styl
 - `assets/js/sushi.js`: an easter egg; visit the homepage with `#sushi` to turn it on in that browser, `#nosushi` to turn it off.
 - `blocks/`: the theme's blocks (Writing timeline, Year rail, Style switcher), each registered from its `block.json`. They render on the server; `blocks/editor.js` gives them a live preview and settings in the editor.
 - `templates/`, `parts/`, `patterns/`, `styles/`: as in any block theme.
+- `tools/share-card/`: source for the deansas.org homepage share image (not part of the theme). The comment in the file says how to render and use it.
 
 No build step: edit and reload.
 
