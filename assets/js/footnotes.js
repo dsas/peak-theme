@@ -12,9 +12,9 @@
  * (Newer footnote IDs start with "fn-"; older ones are bare UUIDs.)
  */
 ( () => {
-	if ( ! window.matchMedia( '(hover: hover) and (pointer: fine) and (min-width: 40em)' ).matches ) {
-		return;
-	}
+	// Re-checked on every show, and the card closes when it stops matching, so resizing
+	// the window across the breakpoint turns previews on and off.
+	const canPreview = window.matchMedia( '(hover: hover) and (pointer: fine) and (min-width: 40em)' );
 
 	const links = document.querySelectorAll( 'sup.fn > a[href^="#"]' );
 	if ( ! links.length ) {
@@ -33,6 +33,7 @@
 
 	let current = null;
 	let hideTimer = 0;
+	let pointerInCard = false;
 
 	/** The footnote's content, without its "↩︎" back-link. */
 	function contentFor( link ) {
@@ -41,7 +42,8 @@
 			return null;
 		}
 		const copy = note.cloneNode( true );
-		copy.querySelectorAll( 'a[href$="-link"]' ).forEach( ( back ) => back.remove() );
+		// Only the link back to this reference, not other links that happen to end in "-link".
+		copy.querySelectorAll( `a[href="#${ CSS.escape( link.id ) }"]` ).forEach( ( back ) => back.remove() );
 		copy.querySelectorAll( '[id]' ).forEach( ( el ) => el.removeAttribute( 'id' ) );
 		// Links inside the card can't be reached by keyboard (the card is aria-hidden).
 		copy.querySelectorAll( 'a, button, input, select, textarea' ).forEach( ( el ) => el.setAttribute( 'tabindex', '-1' ) );
@@ -68,7 +70,7 @@
 
 	function show( link ) {
 		clearTimeout( hideTimer );
-		if ( current === link ) {
+		if ( current === link || ! canPreview.matches ) {
 			return;
 		}
 		const content = contentFor( link );
@@ -90,20 +92,33 @@
 
 	function hideSoon() {
 		clearTimeout( hideTimer );
-		hideTimer = setTimeout( hide, HIDE_DELAY );
+		hideTimer = setTimeout( () => {
+			// Keep it open while its number has keyboard focus; Escape or a click closes it.
+			if ( current && document.activeElement !== current ) {
+				hide();
+			}
+		}, HIDE_DELAY );
 	}
 
 	links.forEach( ( link ) => {
 		link.addEventListener( 'mouseenter', () => show( link ) );
 		link.addEventListener( 'mouseleave', hideSoon );
 		link.addEventListener( 'focus', () => show( link ) );
-		link.addEventListener( 'blur', hide );
+		// Clicking a link in the card takes focus from the number first: keep the card open
+		// then, so the click lands. Leaving the card closes it afterwards.
+		link.addEventListener( 'blur', () => pointerInCard || hide() );
 		link.addEventListener( 'click', hide );
 	} );
 
 	// Keep the card open while the pointer is over it, so its links can be clicked.
-	card.addEventListener( 'mouseenter', () => clearTimeout( hideTimer ) );
-	card.addEventListener( 'mouseleave', hideSoon );
+	card.addEventListener( 'mouseenter', () => {
+		pointerInCard = true;
+		clearTimeout( hideTimer );
+	} );
+	card.addEventListener( 'mouseleave', () => {
+		pointerInCard = false;
+		hideSoon();
+	} );
 
 	document.addEventListener( 'keydown', ( event ) => {
 		if ( event.key === 'Escape' && current ) {
@@ -112,4 +127,5 @@
 	} );
 
 	window.addEventListener( 'resize', () => current && place( current ) );
+	canPreview.addEventListener( 'change', () => canPreview.matches || hide() );
 } )();
