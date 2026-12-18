@@ -213,6 +213,48 @@
 	color: var(--wp--preset--color--muted);
 }
 
+/* Footnote preview card, shown on hover or focus by assets/js/footnotes.js. */
+.peak-footnote-card {
+	position: absolute;
+	z-index: 20;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(24rem, calc(100vw - 24px));
+	overflow-y: auto; /* footnotes.js limits the height when there isn't room for all of it */
+	padding: 0.7rem 0.9rem;
+	/* Pale gold, from the highlight colour, so it stands out from the page like a note. */
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--highlight) 70%, var(--wp--preset--color--contrast));
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--wp--preset--color--highlight) 55%, var(--wp--preset--color--base));
+	box-shadow: 0 6px 20px color-mix(in srgb, var(--wp--preset--color--contrast) 15%, transparent);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.peak-footnote-card[hidden] {
+	display: none;
+}
+
+.peak-footnote-card > :first-child {
+	margin-top: 0;
+}
+
+.peak-footnote-card > :last-child {
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.peak-footnote-card {
+		animation: peak-footnote-in 120ms ease-out;
+	}
+
+	@keyframes peak-footnote-in {
+		from { opacity: 0; }
+	}
+}
+
 /* Code blocks (and preformatted text): a tinted panel, JetBrains Mono, long lines scroll rather than wrap. */
 .wp-block-post-content :is(.wp-block-code, .wp-block-preformatted) {
 	padding: 1rem 1.25rem;
