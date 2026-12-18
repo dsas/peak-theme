@@ -61,6 +61,11 @@ final class TimelineTest extends TestCase {
 		$this->assertSame( [ 'taxonomy' => 'post_format', 'field' => 'term_id', 'terms' => [ 31 ] ], $args['tax_query'][1] );
 	}
 
+	public function test_extra_formats_are_left_out_alongside_photos(): void {
+		$terms = query_args( [ 'exclude_formats' => [ 'aside' ] ] )['tax_query'][0]['terms'];
+		$this->assertSame( [ 'post-format-image', 'post-format-gallery', 'post-format-aside' ], $terms );
+	}
+
 	public function test_no_taxonomy_leaves_tax_query_without_relation(): void {
 		$this->assertArrayNotHasKey( 'relation', query_args( [] )['tax_query'] );
 	}

@@ -32,6 +32,12 @@ if ( ! empty( $attributes['related'] ) ) {
 		: esc_html__( 'More writing', 'peak' );
 }
 
+$peak_variant = 'list' === ( $attributes['variant'] ?? '' ) ? 'list' : 'timeline';
+// The short list shows titles only, and asides have none, so they're left to the full timeline.
+if ( 'list' === $peak_variant ) {
+	$peak_ctx['exclude_formats'] = [ 'aside' ];
+}
+
 $peak_items = items( $peak_ctx );
 if ( ! $peak_items ) {
 	// An archive with no writing (say, an empty category) says so rather than showing nothing.
@@ -46,7 +52,6 @@ if ( ! $peak_items ) {
 	}
 	return;
 }
-$peak_variant = 'list' === ( $attributes['variant'] ?? '' ) ? 'list' : 'timeline';
 $peak_excerpt = ! empty( $attributes['showExcerpt'] );
 $peak_thumbs  = ! empty( $attributes['showThumbnails'] );
 ?>
