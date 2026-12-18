@@ -23,7 +23,10 @@ function query_args( array $ctx ): array {
 			[
 				'taxonomy' => 'post_format',
 				'field'    => 'slug',
-				'terms'    => array_map( fn( $format ) => 'post-format-' . $format, PHOTO_FORMATS ),
+				'terms'    => array_map(
+					fn( $format ) => 'post-format-' . $format,
+					array_merge( PHOTO_FORMATS, (array) ( $ctx['exclude_formats'] ?? [] ) )
+				),
 				'operator' => 'NOT IN',
 			],
 		],
