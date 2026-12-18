@@ -107,7 +107,8 @@
 		clearTimeout( hideTimer );
 		hideTimer = setTimeout( () => {
 			// Keep it open while its number has keyboard focus; Escape or a click closes it.
-			if ( current && document.activeElement !== current ) {
+			// :focus-visible, not just focus: pressing the mouse on the number focuses it too.
+			if ( current && ! current.matches( ':focus-visible' ) ) {
 				hide();
 			}
 		}, HIDE_DELAY );
