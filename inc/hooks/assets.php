@@ -35,6 +35,18 @@ add_filter(
 	}
 );
 
+// Footnote previews on hover: loaded only on pages that have footnotes.
+add_filter(
+	'render_block_core/footnotes',
+	function ( $content ) {
+		if ( ! is_admin() && '' !== trim( (string) $content ) ) {
+			$path = get_theme_file_path( 'assets/js/footnotes.js' );
+			wp_enqueue_script( 'peak-footnotes', get_theme_file_uri( 'assets/js/footnotes.js' ), [], (string) filemtime( $path ), [ 'strategy' => 'defer', 'in_footer' => true ] );
+		}
+		return $content;
+	}
+);
+
 add_action(
 	'after_setup_theme',
 	function () {
