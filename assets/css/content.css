@@ -220,6 +220,7 @@
 	box-sizing: border-box;
 	width: max-content;
 	max-width: min(24rem, calc(100vw - 24px));
+	overflow-y: auto; /* footnotes.js limits the height when there isn't room for all of it */
 	padding: 0.7rem 0.9rem;
 	/* Pale gold, from the highlight colour, so it stands out from the page like a note. */
 	border: 1px solid color-mix(in srgb, var(--wp--preset--color--highlight) 70%, var(--wp--preset--color--contrast));

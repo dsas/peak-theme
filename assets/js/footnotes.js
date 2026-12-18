@@ -52,16 +52,29 @@
 
 	function place( link ) {
 		const anchor = link.getBoundingClientRect();
-		const box = card.getBoundingClientRect();
 		const viewportWidth = document.documentElement.clientWidth;
+		const viewportHeight = document.documentElement.clientHeight;
+		const roomAbove = anchor.top - GAP - EDGE;
+		const roomBelow = viewportHeight - anchor.bottom - GAP - EDGE;
+
+		// Measure the card at its natural height first.
+		card.style.maxHeight = '';
+		const box = card.getBoundingClientRect();
+
+		// Above the number if it fits, else below if it fits, else whichever side has more
+		// room, with the card's height limited to that room (it scrolls).
+		const below = box.height > roomAbove && ( box.height <= roomBelow || roomBelow > roomAbove );
+		const room = below ? roomBelow : roomAbove;
+		const height = Math.min( box.height, room );
+		if ( box.height > room ) {
+			card.style.maxHeight = `${ room }px`;
+		}
 
 		// Centred on the number, kept inside the window.
 		let left = anchor.left + anchor.width / 2 - box.width / 2;
 		left = Math.max( EDGE, Math.min( left, viewportWidth - box.width - EDGE ) );
 
-		// Above the number, or below it if there isn't room above.
-		const below = anchor.top - box.height - GAP < EDGE;
-		const top = below ? anchor.bottom + GAP : anchor.top - box.height - GAP;
+		const top = below ? anchor.bottom + GAP : anchor.top - height - GAP;
 
 		card.style.left = `${ left + window.scrollX }px`;
 		card.style.top = `${ top + window.scrollY }px`;
